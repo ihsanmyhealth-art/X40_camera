@@ -15,7 +15,7 @@ jobs:
       - name: Unzip ZeissMimicCamera.zip
         run: |
           unzip -o ZeissMimicCamera.zip -d extracted_project
-          # Handle both flat zip root and nested folder zip layouts
+          rm -rf extracted_project/.github extracted_project/ZeissMimicCamera/.github
           if [ -f "extracted_project/settings.gradle.kts" ]; then
             cp -rn extracted_project/* .
           elif [ -f "extracted_project/ZeissMimicCamera/settings.gradle.kts" ]; then
@@ -33,6 +33,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
